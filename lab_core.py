@@ -98,7 +98,7 @@ class CsvSource:
 class PrestoSource:
     """Same three methods as CsvSource, answered with SQL through EzPresto/Trino.
 
-    UNTESTED: written for PCAI, where the three CSV files are expected to exist as tables
+    Written for PCAI, where the three CSV files are expected to exist as tables
     open_orders_scored, carriers and past_orders. Check the host, catalog and schema in
     config.yaml and the column names before relying on it. Needs `pip install trino`.
     """
