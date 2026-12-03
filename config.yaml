@@ -1,0 +1,26 @@
+# Late-delivery lab settings. Change a number, restart the app, and the agent's
+# recommendations change. (The sliders in the app override these for one session.)
+
+kumo:
+  cutoff: 0.78                 # flag an order when Kumo's late score is at least this (scores here run 0.4 to 0.82)
+
+agent:
+  top_n: 5                     # how many flagged orders the agent works on
+  chat_url: http://127.0.0.1:8001/v1/chat/completions
+  chat_model: nvidia/nemotron-3.5-lightning-30b-a3b
+
+guardrails:
+  min_past_orders: 30          # a backup carrier needs at least this many past orders with the supplier
+  min_reliability_gain: 0.05   # ...and must be on time at least this much more often than the current carrier (0.05 = 5%)
+
+data:
+  source: csv                  # csv (works anywhere) or presto (EzPresto SQL; untested, see lab_core.py)
+  csv_dir: lab_data            # written by kumo_lab_01_data.ipynb, relative to this file
+
+# Only used when data.source is presto.
+presto:
+  host: localhost
+  port: 8080
+  user: lab
+  catalog: hive
+  schema: default

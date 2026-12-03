@@ -1,0 +1,5 @@
+carrier_id,carrier_name,mode,rate_per_km
+1,FastFreight,ground,1.1
+2,AirCargo,air,3.2
+3,FreightLine,ground,1.3
+4,RailConnect,rail,0.7

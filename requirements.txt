@@ -1,0 +1,5 @@
+gradio>=6.31,<7
+plotly>=6
+pyyaml>=6
+pandas>=2.2
+requests>=2.31
